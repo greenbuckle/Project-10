@@ -74,10 +74,17 @@ public class LoginProcess extends JPanel implements ActionListener {
                 boolean result = c.CredChek(getTextField().getText(), getPassf().getText());
                 String type= c.getType();
                 String Admin="Admin";
-                //checks if its an admin account
-                if ((result == true)&&(Admin.equals(type))){
+                String coordinator="Coordinator";
+                String student="Student";
+                String driver= "Driver";
+                //checks if its an admin or coordinator account
+                if ((result == true)&&((Admin.equals(type))||coordinator.equals(type))){
                     VehicleManagement sm = new VehicleManagement();
                     setVisible(true);
+                }
+                //check if driver account
+                if((result==true)&&(driver.equals(type))){
+                    System.out.println("beep beep");
                 }
 
 
