@@ -1,0 +1,5 @@
+ID;Vehicle Model;Vehicle Brand;Seating Capacity;Last Maintenece date DD-MM-YYYY
+123;A4;TOYOTA;50;01-23-2024
+456;A5;HONDA;51;03-23-2025
+789;A7;JEEP;60;03-21-2018
+789;A9;DODGE;50;02-03-2025
