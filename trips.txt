@@ -1,0 +1,4 @@
+id;route;purpose;time
+123;a to b;general;8:00 am
+456;c to d;school trip;9:00 am
+569;route vehicle takes-from what points a to b or c to e;purpose of trip-school,general?;what time does it arrive at?-5:00 am, 6:00 pm
