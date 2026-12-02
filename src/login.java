@@ -4,7 +4,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 public class login extends JFrame  {
-//mostly used as a fram to add the login boxes
+//mostly used as a frame to add the login boxes
     login() {
 
         //form itself

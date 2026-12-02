@@ -4,7 +4,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 public class LoginProcess extends JPanel implements ActionListener {
-//the text boxes and buttons
+//the text boxes and buttons and invokes credchek to check credentials- and opens window depending on the result
 
     JButton button;
     JTextField textField;
@@ -84,9 +84,16 @@ public class LoginProcess extends JPanel implements ActionListener {
                 }
                 //check if driver account
                 if((result==true)&&(driver.equals(type))){
-                    System.out.println("beep beep");
+                Drivermenu dm= new Drivermenu();
+                    setVisible(true);
                 }
+//check is student account
+            if((result==true)&&(student.equals(type))) {
+                 System.out.println("Student Trip Searcher clicked");
+            TripSearch TS= new TripSearch();
+                setVisible(true);
 
+            }
 
 
 

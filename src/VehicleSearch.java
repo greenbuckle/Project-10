@@ -7,11 +7,14 @@ import java.io.FileReader;
 import java.io.IOException;
 
 public class VehicleSearch extends JFrame implements ActionListener {
+    //allows the user to search for a vehilce by id in vhicles.txt
     JButton searchButton;
     JTextField ID;
 
 
     VehicleSearch(){
+
+        //sets frame
         this.setSize(500, 500);
         this.setDefaultCloseOperation(EXIT_ON_CLOSE);
         this.setLayout(new BorderLayout(10,20));
@@ -47,13 +50,14 @@ public class VehicleSearch extends JFrame implements ActionListener {
         this.add(panel4, BorderLayout.SOUTH);
         this.add(panel5, BorderLayout.CENTER);
 
+        //text asking for id of the vehicle
         ID = new JTextField("ID of the vehicle");
         ID.setBounds(20,20, 250, 40);
 
         ID.setBounds(20,20, 250, 40);
 
 
-
+//search button
         searchButton = new JButton("Search");
         searchButton.setBounds(20,270, 150, 50);
         searchButton.addActionListener(this);
@@ -88,18 +92,14 @@ public class VehicleSearch extends JFrame implements ActionListener {
                 int f=4;
 
                 while (((l = br.readLine()) != null)) {
-
+//sepeartes the line into different categories of the information stored on it
                     String data[]=l.split(";");
-
-
 
                     idv=data[0];
                     mod=data[1];
                     bran=data[2];
                     sat=data[3];
                     maint=data[4];
-
-
 
                     h[a]=idv;
                     h[b]=mod;
@@ -129,7 +129,7 @@ public class VehicleSearch extends JFrame implements ActionListener {
 
                 }
             }catch(IOException ea){
-
+System.out.println("error found: "+ ea.getMessage());
             }
         }
     }

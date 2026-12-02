@@ -23,7 +23,6 @@ public class CredChek {
         try{
             FileReader fr = new FileReader(f);
 
-
             BufferedReader br = new BufferedReader(fr);
             String str;
             String u;
@@ -36,7 +35,6 @@ public class CredChek {
             int z= 2;
             while (((str = br.readLine()) != null)) {
 
-
                 String[] info = str.split(" ");
 
                 u = info[0];
@@ -48,9 +46,6 @@ public class CredChek {
                 a = a + 3;
                 b = b + 3;
                 z=z+3;
-
-
-
 
             }
             //compares credentials with the stuff lin login.txt to see if its the right one
@@ -80,7 +75,9 @@ public class CredChek {
             br.close();
 
         }
-        catch (IOException e){}
+        catch (IOException e){
+            System.out.println("error is : "+e.getMessage());
+        }
 return false;
     }
 
