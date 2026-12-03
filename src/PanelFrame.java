@@ -17,38 +17,24 @@ public class PanelFrame extends JFrame implements ActionListener {
 
         //buttons and text boxes
         this.setSize(500, 500);
-        this.setDefaultCloseOperation(EXIT_ON_CLOSE);
+        this.setDefaultCloseOperation(DISPOSE_ON_CLOSE);
         this.setLayout(new BorderLayout(10,20));
 
         this.setVisible(true);
 
-        // Create five panels
-        JPanel panel1 = new JPanel();
-        JPanel panel2 = new JPanel();
-        JPanel panel3 = new JPanel();
-        JPanel panel4 = new JPanel();
-        JPanel panel5 = new JPanel();
+        // Create panels
+        JPanel panel = new JPanel();
 
         // Setting color for each panel
-        panel1.setBackground(Color.red);
-        panel2.setBackground(Color.green);
-        panel3.setBackground(Color.yellow);
-        panel4.setBackground(Color.magenta);
-        panel5.setBackground(Color.blue);
+        panel.setBackground(Color.cyan);
 
         // Set size for each panel
-        panel1.setPreferredSize(new Dimension(100, 100));
-        panel2.setPreferredSize(new Dimension(100, 100));
-        panel3.setPreferredSize(new Dimension(100, 100));
-        panel4.setPreferredSize(new Dimension(100, 100));
-        panel5.setPreferredSize(new Dimension(100, 100));
+
+        panel.setPreferredSize(new Dimension(500, 700));
 
         //
-        this.add(panel1, BorderLayout.NORTH);
-        this.add(panel2, BorderLayout.WEST);
-        this.add(panel3, BorderLayout.EAST);
-        this.add(panel4, BorderLayout.SOUTH);
-        this.add(panel5, BorderLayout.CENTER);
+
+        this.add(panel, BorderLayout.CENTER);
 
         tf1 = new JTextField("ID");
         tf2 =new JTextField("Vehicle Model");
@@ -66,15 +52,15 @@ public class PanelFrame extends JFrame implements ActionListener {
         saveButton.setBounds(20,270, 150, 50);
         saveButton.addActionListener(this);
 
-        panel5.setLayout(null);
+        panel.setLayout(null);
 
-        panel5.add(tf1);
-        panel5.add(tf2);
-        panel5.add(tf3);
-        panel5.add(tf4);
-        panel5.add(tf5);
+        panel.add(tf1);
+        panel.add(tf2);
+        panel.add(tf3);
+        panel.add(tf4);
+        panel.add(tf5);
 
-        panel5.add(saveButton);
+        panel.add(saveButton);
 
     }
 

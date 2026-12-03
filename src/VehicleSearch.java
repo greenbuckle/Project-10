@@ -16,39 +16,26 @@ public class VehicleSearch extends JFrame implements ActionListener {
 
         //sets frame
         this.setSize(500, 500);
-        this.setDefaultCloseOperation(EXIT_ON_CLOSE);
+        this.setDefaultCloseOperation(DISPOSE_ON_CLOSE);
         this.setLayout(new BorderLayout(10,20));
 
         this.setVisible(true);
 
         // Create five panels
-        JPanel panel1 = new JPanel();
-        JPanel panel2 = new JPanel();
-        JPanel panel3 = new JPanel();
-        JPanel panel4 = new JPanel();
-        JPanel panel5 = new JPanel();
+        JPanel panel = new JPanel();
 
         // Setting color for each panel
-        panel1.setBackground(Color.red);
-        panel2.setBackground(Color.green);
-        panel3.setBackground(Color.yellow);
-        panel4.setBackground(Color.magenta);
-        panel5.setBackground(Color.blue);
+
+        panel.setBackground(Color.magenta);
 
         // Set size for each panel
-        panel1.setPreferredSize(new Dimension(100, 100));
-        panel2.setPreferredSize(new Dimension(100, 100));
-        panel3.setPreferredSize(new Dimension(100, 100));
-        panel4.setPreferredSize(new Dimension(100, 100));
-        panel5.setPreferredSize(new Dimension(100, 100));
+
+        panel.setPreferredSize(new Dimension(500, 700));
 
 
         //
-        this.add(panel1, BorderLayout.NORTH);
-        this.add(panel2, BorderLayout.WEST);
-        this.add(panel3, BorderLayout.EAST);
-        this.add(panel4, BorderLayout.SOUTH);
-        this.add(panel5, BorderLayout.CENTER);
+
+        this.add(panel, BorderLayout.CENTER);
 
         //text asking for id of the vehicle
         ID = new JTextField("ID of the vehicle");
@@ -61,10 +48,10 @@ public class VehicleSearch extends JFrame implements ActionListener {
         searchButton = new JButton("Search");
         searchButton.setBounds(20,270, 150, 50);
         searchButton.addActionListener(this);
-        panel5.setLayout(null);
+        panel.setLayout(null);
 
-        panel5.add(ID);
-        panel5.add(searchButton);
+        panel.add(ID);
+        panel.add(searchButton);
 
 
 
@@ -120,8 +107,8 @@ public class VehicleSearch extends JFrame implements ActionListener {
                             System.out.println("ID: "+h[r]);
                             System.out.println("Model: "+h[r+1]);
                             System.out.println("Brand: "+h[r+2]);
-                            System.out.println("Seating Capacity: "+h[+3]);
-                            System.out.println("Last Maintenance date: "+h[+4]);
+                            System.out.println("Seating Capacity: "+h[r+3]);
+                            System.out.println("Last Maintenance date: "+h[r+4]);
 
 
 
