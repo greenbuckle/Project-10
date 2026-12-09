@@ -1,7 +1,7 @@
 import javax.swing.*;
 public class Main {
     //Author:Johan
-     //Github:
+     //Github: https://github.com/greenbuckle/Project-10.git
 
     //login makes the frame invokes loginprocess
     //loginprocess makes text boxes for login and invokes credchek
