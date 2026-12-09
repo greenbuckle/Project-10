@@ -12,11 +12,12 @@ public class PanelFrame extends JFrame implements ActionListener {
 //used to type in student info
     JButton saveButton;
     JTextField tf1, tf2, tf3, tf4, tf5;
+    JLabel message;
 
     PanelFrame(){
 
         //buttons and text boxes
-        this.setSize(500, 500);
+        this.setSize(700, 500);
         this.setDefaultCloseOperation(DISPOSE_ON_CLOSE);
         this.setLayout(new BorderLayout(10,20));
 
@@ -48,11 +49,14 @@ public class PanelFrame extends JFrame implements ActionListener {
         tf4.setBounds(20,170, 250, 40);
         tf5.setBounds(20,220, 250, 40);
 
+        message= new JLabel();
         saveButton = new JButton("Save");
         saveButton.setBounds(20,270, 150, 50);
         saveButton.addActionListener(this);
 
         panel.setLayout(null);
+
+        panel.add(message);
 
         panel.add(tf1);
         panel.add(tf2);
@@ -86,6 +90,10 @@ public class PanelFrame extends JFrame implements ActionListener {
                 fw.write("\n");
                 fw.write(stu_infor);
 
+                message.setForeground(Color.green);
+                message.setBounds(300,10,300,30);
+                message.setText("Successfully saved");
+                setVisible(true);
                 fw.close();
             } catch (IOException ex) {
                 System.out.println(ex.getMessage());

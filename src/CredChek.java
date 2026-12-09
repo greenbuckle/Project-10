@@ -5,7 +5,7 @@ import java.io.FileReader;
 import java.io.IOException;
 
 //this checks the credentials to see if they can log in
-public class CredChek {
+public class CredChek  {
     public String getType() {
         return type;
     }
@@ -67,12 +67,14 @@ public class CredChek {
             }
             if ((check == false)) {
                 System.out.println("credentials wrong");
+
                 return false;
             }
 
 
             fr.close();
             br.close();
+
 
         }
         catch (IOException e){

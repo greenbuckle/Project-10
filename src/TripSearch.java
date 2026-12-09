@@ -11,9 +11,11 @@ public class TripSearch extends JFrame implements ActionListener {
 
     JButton searchButton;
     JTextField ID;
+    JLabel o1,o2,o3,o4,o5;
+    JLabel i1,i2,i3;
 
     TripSearch() {
-        this.setSize(500, 500);
+        this.setSize(700, 500);
         this.setDefaultCloseOperation(DISPOSE_ON_CLOSE);
         this.setLayout(new BorderLayout(10, 20));
 
@@ -41,6 +43,36 @@ public class TripSearch extends JFrame implements ActionListener {
         searchButton.setBounds(20, 270, 150, 50);
         searchButton.addActionListener(this);
         panel.setLayout(null);
+
+        //information display
+        o1=new JLabel();
+        o2= new JLabel();
+        o3= new JLabel();
+        o4= new JLabel();
+        o5= new JLabel();
+        i1=new JLabel();
+        i2=new JLabel();
+        i3=new JLabel();
+
+        o1.setBounds(300,20, 250, 40);
+        o2.setBounds(300,40, 250, 40);
+        o3.setBounds(300,60, 250, 40);
+        o4.setBounds(300,80, 250, 40);
+        o5.setBounds(300,100, 250, 40);
+
+        i1.setBounds(300,140, 250, 40);
+        i2.setBounds(300,160, 250, 40);
+        i3.setBounds(300,180, 250, 40);
+
+
+        panel.add(o1);
+        panel.add(o2);
+        panel.add(o3);
+        panel.add(o4);
+        panel.add(o5);
+        panel.add(i1);
+        panel.add(i2);
+        panel.add(i3);
 
         panel.add(ID);
         panel.add(searchButton);
@@ -138,6 +170,19 @@ public class TripSearch extends JFrame implements ActionListener {
                         System.out.println("Brand: " + ve[r + 2]);
                         System.out.println("Seating Capacity: " + ve[r+3]);
                         System.out.println("Last Maintenance date: " + ve[r+4]);
+
+                        o1.setForeground(Color.black);
+                        o2.setForeground(Color.black);
+                        o3.setForeground(Color.black);
+                        o4.setForeground(Color.black);
+                        o5.setForeground(Color.black);
+
+                        o1.setText("ID: " + ve[r]);
+                        o2.setText("Model: " + ve[r + 1]);
+                        o3.setText("Brand: " + ve[r + 2]);
+                        o4.setText("Seating Capacity: " + ve[r + 3]);
+                        o5.setText("Last Maintenance date: " + ve[r + 4]);
+
                     }
 
                     //goes through the array and displays trip info
@@ -148,6 +193,30 @@ public class TripSearch extends JFrame implements ActionListener {
                         System.out.println("Route " + tri[j + 1]);
                         System.out.println("Purpose " + tri[j + 2]);
                         System.out.println("Time: " + tri[j+3]);
+
+                        i1.setText("Route " + tri[j + 1]);
+                        i2.setText("Route " + tri[j + 2]);
+                        i3.setText("Time: " + tri[j+3]);
+//                        i4.setText();
+                        break;
+
+                    }else{
+                        if (j > 0) {
+                            System.out.println("no");
+                            o1.setText("Invalid ID- Try Again");
+                            o1.setForeground(Color.red);
+                            o2.setText(" ");
+                            o3.setText(" ");
+                            o4.setText(" ");
+                            o5.setText(" ");
+
+                            i1.setText(" ");
+                            i2.setText(" ");
+                            i3.setText(" ");
+                            break;
+
+                        }
+
                     }
                 }
 

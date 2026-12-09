@@ -12,13 +12,14 @@ public class Tripadd extends JFrame implements ActionListener {
 
     JButton saveButton;
     JTextField ID,route,purpose,time;
+    JLabel message;
 
     Tripadd() {
         this.setSize(500, 500);
         this.setDefaultCloseOperation(DISPOSE_ON_CLOSE);
         this.setLayout(new BorderLayout(10, 20));
 
-        this.setVisible(true);
+
 
         // Create panel
 
@@ -50,7 +51,10 @@ public class Tripadd extends JFrame implements ActionListener {
         saveButton.setBounds(20, 270, 150, 50);
         saveButton.addActionListener(this);
 
+        message=new JLabel();
         panel.setLayout(null);
+
+        panel.add(message);
 
         panel.add(ID);
         panel.add(route);
@@ -58,7 +62,7 @@ public class Tripadd extends JFrame implements ActionListener {
         panel.add(time);
 
         panel.add(saveButton);
-
+        this.setVisible(true);
     }
 
     @Override
@@ -91,6 +95,10 @@ public class Tripadd extends JFrame implements ActionListener {
                 fw.write("\n");
                 fw.write(trips_info);
 
+                message.setForeground(Color.green);
+                message.setBounds(300,10,300,30);
+                message.setText("Successfully saved");
+                setVisible(true);
                 fw.close();
 
             } catch (IOException el) {

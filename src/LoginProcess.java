@@ -35,7 +35,9 @@ public class LoginProcess extends JPanel implements ActionListener {
         passf.setCaretColor(Color.white);
         passf.setText("password");
         passf.setEditable(true);
+        label= new JLabel();
 
+        this.add(label);
         this.add(button);
         this.add(textField);
         this.add(passf);
@@ -92,6 +94,14 @@ public class LoginProcess extends JPanel implements ActionListener {
                  System.out.println("Student Trip Searcher clicked");
             TripSearch TS= new TripSearch();
                 setVisible(true);
+
+            }if(result==false){
+                label.setPreferredSize(new Dimension(200, 40));
+                label.setText("Username or Password is incorrect");
+                label.setForeground(Color.red);
+
+                setVisible(true);
+
 
             }
 
