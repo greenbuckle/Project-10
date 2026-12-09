@@ -6,6 +6,8 @@ import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
 
+//Author: Johan
+
 public class VehicleSearch extends JFrame implements ActionListener {
     //allows the user to search for a vehilce by id in vhicles.txt
     JButton searchButton;
@@ -23,19 +25,17 @@ public class VehicleSearch extends JFrame implements ActionListener {
 
         this.setVisible(true);
 
-        // Create five panels
+        // Create panels
         JPanel panel = new JPanel();
 
-        // Setting color for each panel
-
+        // Setting color for panel
         panel.setBackground(Color.gray);
 
-        // Set size for each panel
-
+        // Set size for panel
         panel.setPreferredSize(new Dimension(500, 700));
 
 
-        //
+
 
         this.add(panel, BorderLayout.CENTER);
 
@@ -51,6 +51,8 @@ public class VehicleSearch extends JFrame implements ActionListener {
         searchButton.setBounds(20,270, 150, 50);
         searchButton.addActionListener(this);
         panel.setLayout(null);
+
+        //gets labels to displays info
     o1= new JLabel();
         o2= new JLabel();
         o3= new JLabel();
@@ -117,6 +119,7 @@ public class VehicleSearch extends JFrame implements ActionListener {
                     h[d]=sat;
                     h[f]=maint;
 
+                    //since there is five pieces of information in each vehicle info each section would move 5 indexes forward so that they can be in the desired order
                     a = a + 5;
                     b = b + 5;
                     c=c+5;
@@ -124,42 +127,53 @@ public class VehicleSearch extends JFrame implements ActionListener {
                     f=f+5;
 
                }
+                boolean result= false;
                 String IDT=ID.getText();
                 for (int r = 0; r <= h.length - 1; r = r + 5) {
                     if ((IDT.equals(h[r]))) {
+
+                        //system prints info
                         System.out.println("ID: " + h[r]);
                         System.out.println("Model: " + h[r + 1]);
                         System.out.println("Brand: " + h[r + 2]);
                         System.out.println("Seating Capacity: " + h[r + 3]);
                         System.out.println("Last Maintenance date: " + h[r + 4]);
 
+                        //text color
                         o1.setForeground(Color.black);
                         o2.setForeground(Color.black);
                         o3.setForeground(Color.black);
                         o4.setForeground(Color.black);
                         o5.setForeground(Color.black);
 
+                        //display info about vehicle in the GUI
                         o1.setText("ID: " + h[r]);
                         o2.setText("Model: " + h[r + 1]);
                         o3.setText("Brand: " + h[r + 2]);
                         o4.setText("Seating Capacity: " + h[r + 3]);
                         o5.setText("Last Maintenance date: " + h[r + 4]);
+
+                        result=true;
                         break;
 
-                    } else {
-                        if (r > 0) {
+                    }}
+                    if(result==false) {
+                        //if the info put in isn't found an error message will be displayed
+
                             System.out.println("no");
                             o1.setText("Invalid ID- Try Again");
                             o1.setForeground(Color.red);
+
+                            //so that if there is already info it doesnt get mixed in with the error message
                             o2.setText(" ");
                             o3.setText(" ");
                             o4.setText(" ");
                             o5.setText(" ");
-                                break;
 
-                            }
 
-                        }
+
+
+
                     }
 
             }catch(IOException ea){

@@ -3,6 +3,7 @@ import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
+//Author: Johan
 public class login extends JFrame  {
 //mostly used as a frame to add the login boxes
     login() {

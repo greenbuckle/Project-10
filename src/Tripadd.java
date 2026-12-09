@@ -6,6 +6,8 @@ import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
 
+//Author: Johan
+
 
 public class Tripadd extends JFrame implements ActionListener {
     //trip editor or searcher thats supposed to add and help you search for the info- the trip info is in trips.txt
@@ -25,14 +27,14 @@ public class Tripadd extends JFrame implements ActionListener {
 
         JPanel panel = new JPanel();
 
-        // Setting color for each panel
+        // Setting color for panel
         panel.setBackground(Color.yellow);
 
-        // Set size for each panel
+        // Set size for panel
         panel.setPreferredSize(new Dimension(500, 700));
 
 
-        //
+
 
         this.add(panel, BorderLayout.CENTER);
 
@@ -71,6 +73,7 @@ public class Tripadd extends JFrame implements ActionListener {
 
         //when the buttton is clicked it adds to trips.txt
         if (e.getSource() == saveButton) {
+            //displays in system so that we can tell if it worked
             System.out.println("trip add");
 
             try {
@@ -95,6 +98,7 @@ public class Tripadd extends JFrame implements ActionListener {
                 fw.write("\n");
                 fw.write(trips_info);
 
+                //success message
                 message.setForeground(Color.green);
                 message.setBounds(300,10,300,30);
                 message.setText("Successfully saved");

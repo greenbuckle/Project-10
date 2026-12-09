@@ -2,6 +2,8 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
 
+//Author: Johan
+
 public class VehicleManagement extends JFrame implements ActionListener {
 //system to add and search for vehicles, with an unfinsihed trip configuer that might be taken out if time isnt enough
      JButton addButton;

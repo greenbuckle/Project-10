@@ -6,6 +6,9 @@ import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
 
+//Author: Johan
+
+
 public class TripSearch extends JFrame implements ActionListener {
     //trip editor or searcher thats supposed to add and help you search for the info- the trip info is in trips.txt
 
@@ -21,17 +24,16 @@ public class TripSearch extends JFrame implements ActionListener {
 
         this.setVisible(true);
 
-        // Create panels
+        // Create panels=
         JPanel panel = new JPanel();
 
-        // Setting color for each panel
+        // Setting color for panel
         panel.setBackground(Color.gray);
 
-        // Set size for each panel
+        // Set size panel
         panel.setPreferredSize(new Dimension(500, 700));
 
 
-        //
         this.add(panel, BorderLayout.CENTER);
 
         //text boxes
@@ -54,12 +56,14 @@ public class TripSearch extends JFrame implements ActionListener {
         i2=new JLabel();
         i3=new JLabel();
 
+        //vehicle info
         o1.setBounds(300,20, 250, 40);
         o2.setBounds(300,40, 250, 40);
         o3.setBounds(300,60, 250, 40);
         o4.setBounds(300,80, 250, 40);
         o5.setBounds(300,100, 250, 40);
 
+        //trip info
         i1.setBounds(300,140, 250, 40);
         i2.setBounds(300,160, 250, 40);
         i3.setBounds(300,180, 250, 40);
@@ -136,6 +140,7 @@ public class TripSearch extends JFrame implements ActionListener {
                 }
                 String IDT = ID.getText();
 
+                boolean result=false;
 
                 while (((vehiline = vr.readLine()) != null)) {
 
@@ -177,12 +182,14 @@ public class TripSearch extends JFrame implements ActionListener {
                         o4.setForeground(Color.black);
                         o5.setForeground(Color.black);
 
+                        //displays car info to GUI
                         o1.setText("ID: " + ve[r]);
                         o2.setText("Model: " + ve[r + 1]);
                         o3.setText("Brand: " + ve[r + 2]);
                         o4.setText("Seating Capacity: " + ve[r + 3]);
                         o5.setText("Last Maintenance date: " + ve[r + 4]);
 
+                        result=true;
                     }
 
                     //goes through the array and displays trip info
@@ -194,14 +201,15 @@ public class TripSearch extends JFrame implements ActionListener {
                         System.out.println("Purpose " + tri[j + 2]);
                         System.out.println("Time: " + tri[j+3]);
 
+                        //Displays Trip info to GUI
                         i1.setText("Route " + tri[j + 1]);
-                        i2.setText("Route " + tri[j + 2]);
+                        i2.setText("Purpose " + tri[j + 2]);
                         i3.setText("Time: " + tri[j+3]);
-//                        i4.setText();
                         break;
 
-                    }else{
-                        if (j > 0) {
+                    }
+                        //if id not found this is displayed
+                        if (result==false) {
                             System.out.println("no");
                             o1.setText("Invalid ID- Try Again");
                             o1.setForeground(Color.red);
@@ -218,7 +226,7 @@ public class TripSearch extends JFrame implements ActionListener {
                         }
 
                     }
-                }
+
 
             } catch (IOException el) {
                 System.out.println("error found: " + el.getMessage());

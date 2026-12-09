@@ -3,6 +3,8 @@ import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
+//Author: Johan
+
 public class LoginProcess extends JPanel implements ActionListener {
 //the text boxes and buttons and invokes credchek to check credentials- and opens window depending on the result
 

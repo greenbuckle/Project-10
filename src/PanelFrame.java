@@ -8,6 +8,8 @@ import java.io.IOException;
 
 import static javax.swing.WindowConstants.EXIT_ON_CLOSE;
 
+//Author: Johan
+
 public class PanelFrame extends JFrame implements ActionListener {
 //used to type in student info
     JButton saveButton;
@@ -37,6 +39,7 @@ public class PanelFrame extends JFrame implements ActionListener {
 
         this.add(panel, BorderLayout.CENTER);
 
+        //makes each textfield and  the text thats in them
         tf1 = new JTextField("ID");
         tf2 =new JTextField("Vehicle Model");
         tf3 =new JTextField("Vehicle Brand");
@@ -79,17 +82,20 @@ public class PanelFrame extends JFrame implements ActionListener {
                 f.createNewFile();
                 FileWriter fw = new FileWriter(f,true);
 
+                //makes the strings what was typed in
                 String ID = tf1.getText();
                 String model = tf2.getText();
                 String brand = tf3.getText();
                 String seating = tf4.getText();
                 String maintenance = tf5.getText();
 
+                //formatts how it will be written in the txt file
                 String stu_infor =ID + ";" + model + ';' + brand + ';' + seating + ';' + maintenance;
                 System.out.println(stu_infor);
                 fw.write("\n");
                 fw.write(stu_infor);
 
+//message saying that it was succesfully saved
                 message.setForeground(Color.green);
                 message.setBounds(300,10,300,30);
                 message.setText("Successfully saved");
