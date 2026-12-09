@@ -7,7 +7,7 @@ import java.io.FileWriter;
 import java.io.IOException;
 
 import static javax.swing.WindowConstants.EXIT_ON_CLOSE;
-
+//
 //Author: Johan
 
 public class PanelFrame extends JFrame implements ActionListener {

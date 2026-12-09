@@ -3,7 +3,7 @@ import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileReader;
 import java.io.IOException;
-
+//
 //Author: Johan
 
 //this checks the credentials to see if they can log in
